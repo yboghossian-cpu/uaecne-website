@@ -1,5 +1,6 @@
 import { getT, tMeta } from "@/lib/i18n/server";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import Medallion from "@/components/shared/Medallion";
 import { partnerGroups, siteHref, siteLabel, type Partner } from "@/data/partners";
@@ -16,6 +17,26 @@ export async function generateMetadata(): Promise<Metadata> {
 function CardBody({ partner, cta }: { partner: Partner; cta: string | null }) {
   return (
     <>
+      {partner.logo ? (
+        <span className={styles.logo} style={partner.logo.bg ? { background: partner.logo.bg } : undefined}>
+          {/* The name is written right below, so the logo adds nothing for screen readers. */}
+          <Image
+            src={`/partners/${partner.logo.id}.webp`}
+            alt=""
+            width={partner.logo.width}
+            height={partner.logo.height}
+            unoptimized
+          />
+        </span>
+      ) : (
+        <span className={`${styles.logo} ${styles.noLogo}`} aria-hidden="true">
+          {partner.short ?? (
+            <svg className={styles.noLogoIcon}>
+              <use href="#ic-people" />
+            </svg>
+          )}
+        </span>
+      )}
       <span className={styles.name}>{partner.name}</span>
       {cta && (
         <span className={styles.cta}>
