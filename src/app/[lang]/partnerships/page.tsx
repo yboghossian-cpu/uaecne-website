@@ -17,36 +17,44 @@ export async function generateMetadata(): Promise<Metadata> {
 // Gives every logo about the same visual weight, whatever its shape.
 function logoSize({ width, height }: { width: number; height: number }) {
   const ratio = width / height;
-  const w = Math.min(Math.sqrt(8600 * ratio), 184, 92 * ratio);
+  const w = Math.min(Math.sqrt(9400 * ratio), 196, 98 * ratio);
   return { width: Math.round(w), height: Math.round(w / ratio) };
 }
 
-function Tile({ partner, linked }: { partner: Partner; linked: boolean }) {
-  const arrow = linked && (
-    <svg className={styles.arrow} aria-hidden="true">
-      <use href="#ic-arrow" />
-    </svg>
-  );
-  if (!partner.logo) {
-    return (
-      <span className={styles.wordmark}>
-        {partner.name}
-        {arrow}
-      </span>
-    );
-  }
-  return (
+function PartnerCard({ partner }: { partner: Partner }) {
+  const linked = Boolean(partner.page || partner.site);
+  const className = `${styles.card} ${partner.logo ? "" : styles.plain} ${linked ? styles.linked : ""}`;
+  const body = (
     <>
-      <span className={styles.logo}>
-        {/* The name is written right below, so the logo adds nothing for screen readers. */}
-        <Image src={`/partners/${partner.logo.id}.webp`} alt="" {...logoSize(partner.logo)} unoptimized />
-      </span>
-      <span className={styles.name}>
-        {partner.name}
-        {arrow}
-      </span>
+      {partner.logo && (
+        <span className={styles.logo}>
+          {/* The name is written right below, so the logo adds nothing for screen readers. */}
+          <Image src={`/partners/${partner.logo.id}.webp`} alt="" {...logoSize(partner.logo)} unoptimized />
+        </span>
+      )}
+      <span className={styles.name}>{partner.name}</span>
+      {linked && (
+        <svg className={styles.arrow} aria-hidden="true">
+          <use href="#ic-arrow" />
+        </svg>
+      )}
     </>
   );
+  if (partner.page) {
+    return (
+      <Link href={partner.page} className={className}>
+        {body}
+      </Link>
+    );
+  }
+  if (partner.site) {
+    return (
+      <a href={siteHref(partner.site)} target="_blank" rel="noopener noreferrer" className={className}>
+        {body}
+      </a>
+    );
+  }
+  return <div className={className}>{body}</div>;
 }
 
 export default async function PartnershipsPage() {
@@ -73,27 +81,11 @@ export default async function PartnershipsPage() {
         {partnerGroups.map((group) => (
           <section key={group.id} id={group.id} className={styles.section}>
             <h2 className={styles.heading}>{tx(group.title)}</h2>
+            {/* Partners with a logo first, then those shown by name. */}
             <ul className={styles.grid}>
-              {group.partners.map((p) => (
+              {[...group.partners.filter((p) => p.logo), ...group.partners.filter((p) => !p.logo)].map((p) => (
                 <li key={p.name} className={styles.item}>
-                  {p.page ? (
-                    <Link href={p.page} className={`${styles.tile} ${styles.linked}`}>
-                      <Tile partner={p} linked />
-                    </Link>
-                  ) : p.site ? (
-                    <a
-                      href={siteHref(p.site)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`${styles.tile} ${styles.linked}`}
-                    >
-                      <Tile partner={p} linked />
-                    </a>
-                  ) : (
-                    <div className={styles.tile}>
-                      <Tile partner={p} linked={false} />
-                    </div>
-                  )}
+                  <PartnerCard partner={p} />
                 </li>
               ))}
             </ul>
