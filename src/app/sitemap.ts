@@ -6,8 +6,8 @@ import { haigazianContent, nestContent } from "@/data/higherEdContent";
 import { syriaMinistries } from "@/data/syriaMinistries";
 import { SITE_URL } from "@/lib/site";
 
-// Pages with real content only. The 21 nav-listed "Coming Soon"
-// placeholders (Health Care, Partnerships) are left out until they get
+// Pages with real content only. The nav-listed "Coming Soon"
+// placeholders (Health Care) are left out until they get
 // verified content — add them here when they do.
 const STATIC_ROUTES = [
   "/",
@@ -21,6 +21,8 @@ const STATIC_ROUTES = [
   "/leadership/headquarters",
   "/resource-center/history",
   "/resource-center/news/79th-general-assembly",
+  "/partnerships",
+  "/partnerships/ecumenical/supreme-council",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

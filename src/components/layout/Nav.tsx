@@ -76,54 +76,10 @@ const navItems: NavItem[] = [
   {
     label: "Partnerships",
     children: [
-      {
-        label: "Ecumenical Partners",
-        children: [
-          {
-            label: "Supreme Council",
-            href: "/partnerships/ecumenical/supreme-council",
-          },
-          {
-            label: "Armenian Apostolic Church",
-            href: "/partnerships/ecumenical/armenian-apostolic-church",
-          },
-          {
-            label: "Armenian Catholic Church",
-            href: "/partnerships/ecumenical/armenian-catholic-church",
-          },
-        ],
-      },
-      {
-        label: "Local Partners",
-        children: [
-          { label: "BSL (Bible Society)", href: "/partnerships/local/bsl" },
-          { label: "FMEEC", href: "/partnerships/local/fmeec" },
-          { label: "MECC", href: "/partnerships/local/mecc" },
-        ],
-      },
-      {
-        label: "International Partners",
-        children: [
-          { label: "ACO — 2 branches", href: "/partnerships/international/aco" },
-          { label: "AMAA", href: "/partnerships/international/amaa" },
-          { label: "CEU Int'l", href: "/partnerships/international/ceu-intl" },
-          {
-            label: "Common Global Ministries Board (UCC/DOC)",
-            href: "/partnerships/international/common-global-ministries-board",
-          },
-          {
-            label: "Danish Armenian Mission",
-            href: "/partnerships/international/danish-armenian-mission",
-          },
-          {
-            label: "Hilfsbund — 2 branches",
-            href: "/partnerships/international/hilfsbund",
-          },
-          { label: "GZB", href: "/partnerships/international/gzb" },
-          { label: "WCRC", href: "/partnerships/international/wcrc" },
-          { label: "WCC", href: "/partnerships/international/wcc" },
-        ],
-      },
+      { label: "Partners & Affiliations", href: "/partnerships" },
+      { label: "Armenian Partners", href: "/partnerships#armenian" },
+      { label: "Regional Partners", href: "/partnerships#regional" },
+      { label: "International Partners", href: "/partnerships#international" },
     ],
   },
   { label: "Memberships" },

@@ -46,6 +46,13 @@ const nextConfig: NextConfig = {
         destination: "/outreach/zvartnots",
         permanent: true,
       },
+      // The partner "Coming Soon" pages were replaced by one Partners &
+      // Affiliations list (Rev. Nishan Bakalian's list, Dec 2026).
+      {
+        source: "/partnerships/:group(ecumenical|local|international)/:slug((?!supreme-council$).+)",
+        destination: "/partnerships",
+        permanent: true,
+      },
       {
         source: "/higher-education/educational-council",
         destination: "/schools/education-council-lebanon",

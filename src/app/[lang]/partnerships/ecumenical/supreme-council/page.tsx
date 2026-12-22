@@ -1,6 +1,7 @@
 import { getT, tMeta } from "@/lib/i18n/server";
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import Medallion from "@/components/shared/Medallion";
 import styles from "./page.module.css";
 
@@ -44,18 +45,18 @@ export default async function SupremeCouncilPage() {
   return (
     <div className={styles.page}>
       <div className={styles.crumb}>
-        <span>{tx("Partnerships")}</span>
+        <Link href="/partnerships">{tx("Partnerships")}</Link>
         <span className={styles.sep} aria-hidden="true">
           ›
         </span>
-        <span>{tx("Ecumenical Partners")}</span>
+        <Link href="/partnerships#regional">{tx("Regional Partners")}</Link>
       </div>
 
       {/* ---------- masthead ---------- */}
       <header className={styles.masthead}>
         <Medallion size={260} className={styles.wm} />
         <div className={styles.mastText}>
-          <p className={styles.eyebrow}>{tx("Ecumenical Partner")}</p>
+          <p className={styles.eyebrow}>{tx("Regional Partner")}</p>
           <h1 className={styles.heading}>{tx("Supreme Council of Evangelical Community in Syria and Lebanon")}</h1>
           <p className={styles.lead}>
             {tx("This Council includes all the Evangelical churches in Lebanon and Syria.")}
