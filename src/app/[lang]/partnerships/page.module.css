@@ -34,6 +34,15 @@
   margin: 0 0 1.75rem;
 }
 
+/* The Armenian title has one very long word. */
+@media (max-width: 759px) {
+  :global(html[data-lang="hy"]) .heroHeading {
+    font-size: 1.75rem;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+  }
+}
+
 .med {
   position: absolute;
   color: rgba(255, 253, 247, 0.06);
